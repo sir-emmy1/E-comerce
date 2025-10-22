@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | MyShop</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 10px;
+  padding: 25px;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  animation: slideUp 0.4s ease-in;
+}
+
+@keyframes slideUp {
+  from {transform: translateY(40px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+
+.modal-content h2 {
+  color: #0078d7;
+}
+
+.modal-content button {
+  margin-top: 15px;
+  background: #0078d7;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.modal-content button:hover {
+  background: #005fa3;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Checkout</h1>
+  <button onclick="window.location.href='cart.html'">Back to Cart</button>
+</header>
+
+<div class="checkout-container">
+  <div id="productDetails"></div>
+
+  <h3>Payment Information</h3>
+  <p><strong>Transfer to this account:</strong><br>
+  Account Number: <b>7054377829</b><br>
+  Bank: <b>PalmPay</b><br>
+  Account Name: <b>Odushola Edward</b></p>
+
+  <form id="paymentForm">
+    <input type="text" placeholder="Enter your full name" required>
+    <input type="text" placeholder="Enter your email" required>
+    <input type="text" placeholder="INPUT RRR FOR CONFIRMATION"></input>
+    Upload Proof Of Transact<br>
+    <input type="file">
+    <button type="submit">I Have Made Payment</button>
+  </form>
+  <p id="message"></p>
+</div>
+
+<!-- Payment Confirmation Modal -->
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <h2>✅ Payment Confirmation</h2>
+    <p>Thank you for your purchase!</p>
+    <p>Please make your transfer to:</p>
+    <p><b>7054377829</b> (PalmPay)<br>
+    <b>Odushola Edward</b></p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+const checkoutItems = JSON.parse(localStorage.getItem("checkoutItems")) || [];
+
+if(checkoutItems.length === 1){
+  document.getElementById('productDetails').innerHTML = "<p> <b>your fada go and buy something.</b></p>";
+  document.getElementById('paymentForm').style.display = "none";
+} else {
+  let html = "<h2>Items:</h2><ul>";
+  let total = 0;
+  checkoutItems.forEach(item => {
+    html += `<li>${item.name} - $${item.price}</li>`;
+    total += item.price;
+  });
+  html += `</ul><h3>Total: $${total}</h3>`;
+  document.getElementById('productDetails').innerHTML = html;
+}
+
+document.getElementById('paymentForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  // Clear cart after payment confirmation
+  localStorage.removeItem("cart");
+  localStorage.removeItem("checkoutItems");
+  // Show modal
+  document.getElementById('paymentModal').style.display = "flex";
+});
+
+function closeModal(){
+  document.getElementById('paymentModal').style.display = "none";
+  window.location.href = "home.html"; // redirect to homepage
+}
+</script>
+</body>
+</html>

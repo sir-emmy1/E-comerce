@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Floating Label Form</title>
+  <link rel="stylesheet" href="ani2.css">
+</head>
+<body>
+  <form id="signupForm">
+    <div class="form-container">
+      <h1>SIGN UP</h1>
+      
+      <div class="input-group">
+        <input type="text" id="newUser" placeholder=" " required>
+        <label for="username">Username</label>
+      </div>
+      <div class="input-group">
+        <input type="email" id="email" placeholder=" " required>
+        <label for="email">Email Address</label>
+      </div>
+
+      <div class="input-group">
+        <input type="tel" id="phone" placeholder=" " required>
+        <label for="phone">Phone Number</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="newPass" placeholder=" " required>
+        <label for="password">Password</label>
+      </div>
+
+      <button class="btn"  type="submit">Sign Up</button>
+      <!-- <button class="btn" value="submit">Submit</button> -->
+    </div>
+  </form>
+   <p id="msg"></p>
+  <section class="sign">
+    Already Have An Account? <a href="login.html">Click Here </a> 
+    
+  </section>
+  <footer>
+            @2016 - 2025 <a href="......" class="UI">DICT</a>All Rights Reserved
+  </footer>
+  <script>
+document.getElementById('signupForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const username = document.getElementById('newUser').value;
+  const password = document.getElementById('newPass').value;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+  if(users.find(u => u.username === username)){
+    document.getElementById('msg').innerText = "Username already exists!";
+    return;
+  }
+
+  users.push({username, password});
+  localStorage.setItem("users", JSON.stringify(users));
+
+  document.getElementById('msg').innerText = "✅ Account created successfully! Redirecting...";
+  setTimeout(() => window.location.href = "login.html", 1500);
+});
+</script>
+</body>
+</html>
